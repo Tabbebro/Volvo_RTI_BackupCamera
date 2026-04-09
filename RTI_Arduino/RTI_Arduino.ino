@@ -8,28 +8,19 @@ const char displayModes[] = {0x4C, 0x46};
 const int rtiDelay = 100;
 
 void setup() {
-  // SETS THE REVERSE PIN TO BE INPUT
-  pinMode(reversePin, INPUT);
-  // STARTS COMMUNICATING AT 2400 BITS BER SECOND
-  Serial.begin(2400);
+  pinMode(reversePin, INPUT); // SETS THE REVERSE PIN TO BE INPUT
+  Serial.begin(2400); // STARTS COMMUNICATING AT 2400 BITS BER SECOND
 }
 
 void loop() {
-
-  // IF REVERSE LIGHT GIVES 5V SIGNAL
-  if(digitalRead(reversePin) == HIGH){
-    // L LED ON
-    digitalWrite(13, HIGH);
-    // TELL RTI SYSTEM TO TURN ON
-    rtiWrite(displayModes[RTI_ON]);
+  if(digitalRead(reversePin) == HIGH){  // IF REVERSE LIGHT GIVES 5V SIGNAL
+    digitalWrite(13, HIGH); // L LED ON
+    rtiWrite(displayModes[RTI_ON]); // TELL RTI SYSTEM TO TURN ON
   }
   else{ // IF NO SIGNAL
-    // L LED OFF
-    digitalWrite(13, LOW);
-    // TELL RTI SYSTEM TO TURN OFF
-    rtiWrite(displayModes[RTI_OFF]);
+    digitalWrite(13, LOW); // L LED OFF
+    rtiWrite(displayModes[RTI_OFF]); // TELL RTI SYSTEM TO TURN OFF
   }
-
 }
 
 void rtiWrite(char byte){
