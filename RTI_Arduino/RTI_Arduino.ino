@@ -6,7 +6,6 @@ const int reversePin = 2;
 enum displayModeName {RTI_ON, RTI_OFF};
 const char displayModes[] = {0x4C, 0x46};
 const int rtiDelay = 100;
-int once = 1;
 
 void setup() {
   // SETS THE REVERSE PIN TO BE INPUT
@@ -34,6 +33,8 @@ void loop() {
 }
 
 void rtiWrite(char byte){
-  Serial.print(byte);
+  Serial.print(byte); // SCREEN TYPE BYTE
+  Serial.print(0x40); // BRIGHTNESS BYTE
+  Serial.print(0x83); // EXECUTE BYTE
   delay(rtiDelay);
 }
